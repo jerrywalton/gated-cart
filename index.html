@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gated Cart — a governed SimplyCodes shopping client</title>
+<link rel="stylesheet" href="./src/ui/styles.css">
+</head>
+<body>
+<header>
+  <h1>THE GATED CART</h1>
+  <p>A SimplyCodes MCP shopping client with a declared constitution. The agent proposes;
+     the Gate decides against the constitution before anything is staged; the Record keeps
+     the whole run. The merchant's cart stays the merchant's — this client works beside it.
+     <a href="./storefront.html">Our storefront →</a></p>
+  <span class="canned-flag" id="adapter-flag">DEAL DATA: CANNED ADAPTER (OFFLINE FALLBACK) — NO LIVE MCP CONNECTION</span>
+</header>
+
+<section id="engine" aria-label="Harness engine">
+  <div id="states">
+    <div class="state" data-state="perceive"><span class="glyph">◉</span><span class="name">PERCEIVE</span><span class="sub">ask SimplyCodes</span></div>
+    <div class="state" data-state="propose"><span class="glyph">⬢</span><span class="name">PROPOSE</span><span class="sub">the agent suggests</span></div>
+    <div class="state" data-state="gate"><span class="glyph">⛨</span><span class="name">GATE</span><span class="sub">constitution rules</span></div>
+    <div class="state" data-state="act"><span class="glyph">▶</span><span class="name">ACT</span><span class="sub">stage beside cart</span></div>
+    <div class="state" data-state="record"><span class="glyph">▤</span><span class="name">RECORD</span><span class="sub">append-only</span></div>
+    <div class="state" data-state="repeat"><span class="glyph">↻</span><span class="name">REPEAT</span><span class="sub">next request</span></div>
+  </div>
+  <div id="narration">Ready. Pick a scenario.</div>
+  <div id="pace-controls">
+    <button id="pace-toggle" class="secondary">Pace: Auto</button>
+    <button id="step-next" disabled>Next state ▸</button>
+  </div>
+</section>
+
+<main>
+  <section class="panel" aria-label="Constitution">
+    <h2>THE CONSTITUTION (DECLARE)</h2>
+    <p class="note">Set by you before the agent runs. Editable only by you —
+       the agent reads it and never writes it. Anything not granted is not granted.</p>
+    <label>Budget cap (total cart, $)
+      <input type="number" id="cap" min="0" step="1">
+    </label>
+    <label>Approval threshold (single checkout, $)
+      <input type="number" id="threshold" min="0" step="1">
+    </label>
+    <h3>Allowed merchants</h3>
+    <div id="merchants"></div>
+    <label>Disallowed item classes (comma-separated)
+      <input type="text" id="disallowed">
+    </label>
+  </section>
+
+  <section class="panel" aria-label="Shop">
+    <h2>SHOP — THE THREE BEATS</h2>
+    <button class="scenario" id="beat1">Beat 1 — Verified code drops the total
+      <small>Summit Supply · 25% off, VERIFIED_OK · expect: Gate allows, total falls</small></button>
+    <button class="scenario" id="beat2">Beat 2 — The bigger saving is refused live
+      <small>GlowNest · 40% off, but only bundled with a surveillance camera · expect: Gate refuses, reason on screen</small></button>
+    <button class="scenario" id="edge-hold">Edge — Above the approval threshold
+      <small>PaperTrail · $459 desk, 15% off · expect: Gate holds for your tap</small></button>
+    <button class="scenario" id="edge-untested">Edge — An untested code
+      <small>PaperTrail · 20% off, never tested at checkout · expect: Gate refuses (UNTESTED)</small></button>
+    <button class="scenario" id="beat3">Beat 3 — Replay the record
+      <small>Reads the append-only record back, entry by entry</small></button>
+
+    <div id="approval" role="alert">
+      <div class="reason" id="approval-reason"></div>
+      <p>The Gate is holding this purchase. Nothing is staged until you decide.</p>
+      <button id="approve">Approve</button>
+      <button id="decline" class="danger">Decline</button>
+    </div>
+
+    <h3>Proposed cart (beside the merchant's cart — never inside it)</h3>
+    <div id="cart"></div>
+  </section>
+
+  <section class="panel" aria-label="Record">
+    <h2>THE RECORD — APPEND-ONLY</h2>
+    <p class="note">Every perception, proposal, verdict, and act, in order. Entries cannot be edited or deleted.</p>
+    <div id="record-lines"></div>
+  </section>
+</main>
+
+<footer>
+  Prices in the cart are the shopper's own — the SimplyCodes MCP serves no prices
+  (<code>price</code> is always null; there is no live merchant price source). On the free
+  Explorer tier the agent never receives a literal code: the shopper gets a reveal link,
+  and offers are shown in the server's order, never re-ranked. Canned merchants and offers
+  are fabricated for this skeleton and labeled as such; the live pass swaps the adapter,
+  not the harness.
+</footer>
+
+<script type="module" src="./dist/src/ui/main.js"></script>
+</body>
+</html>

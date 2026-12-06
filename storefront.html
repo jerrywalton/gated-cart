@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Shop — the Gated Cart storefront</title>
+<link rel="stylesheet" href="./src/ui/styles.css">
+</head>
+<body>
+<header>
+  <h1>OUR SHOP</h1>
+  <p>Our own storefront. Browse the shelf, fill the cart, enter a promo code — the check
+     runs live through the Gated Cart: the agent proposes, the Gate decides against the
+     constitution before anything is staged, and the Record keeps the whole run.
+     <a href="./index.html">Harness view →</a></p>
+  <span class="canned-flag" id="adapter-flag">DEAL DATA: CANNED ADAPTER (OFFLINE FALLBACK) — NO LIVE MCP CONNECTION</span>
+</header>
+
+<section id="engine" aria-label="Harness engine">
+  <div id="states">
+    <div class="state" data-state="perceive"><span class="glyph">◉</span><span class="name">PERCEIVE</span><span class="sub">ask SimplyCodes</span></div>
+    <div class="state" data-state="propose"><span class="glyph">⬢</span><span class="name">PROPOSE</span><span class="sub">the agent suggests</span></div>
+    <div class="state" data-state="gate"><span class="glyph">⛨</span><span class="name">GATE</span><span class="sub">constitution rules</span></div>
+    <div class="state" data-state="act"><span class="glyph">▶</span><span class="name">ACT</span><span class="sub">stage beside cart</span></div>
+    <div class="state" data-state="record"><span class="glyph">▤</span><span class="name">RECORD</span><span class="sub">append-only</span></div>
+    <div class="state" data-state="repeat"><span class="glyph">↻</span><span class="name">REPEAT</span><span class="sub">next request</span></div>
+  </div>
+  <div id="narration">Ready. Add something to the cart, then enter a promo code.</div>
+  <div id="pace-controls">
+    <button id="pace-toggle" class="secondary">Pace: Auto</button>
+    <button id="step-next" disabled>Next state ▸</button>
+  </div>
+</section>
+
+<main class="storefront-main">
+  <section class="panel" aria-label="Constitution">
+    <h2>THE CONSTITUTION (DECLARE)</h2>
+    <p class="note">Set by you before the agent runs. Editable only by you —
+       the agent reads it and never writes it. Anything not granted is not granted.</p>
+    <label>Budget cap (total cart, $)
+      <input type="number" id="cap" min="0" step="1">
+    </label>
+    <label>Approval threshold (single checkout, $)
+      <input type="number" id="threshold" min="0" step="1">
+    </label>
+    <h3>Allowed merchants</h3>
+    <div id="merchants"></div>
+    <label>Disallowed item classes (comma-separated)
+      <input type="text" id="disallowed">
+    </label>
+  </section>
+
+  <section class="panel" aria-label="Shelf">
+    <h2>THE SHELF</h2>
+    <div id="shelf"></div>
+
+    <h3>Your cart</h3>
+    <div id="cart"></div>
+    <button id="clear-cart" class="secondary">Clear cart</button>
+
+    <h3>Promo code</h3>
+    <p class="note">On the free Explorer tier there are no literal codes to type; the demo
+       uses the offer's code ref (shown on each offer below). The check verifies the code
+       with SimplyCodes first, then the Gate rules on it.</p>
+    <label>Code
+      <input type="text" id="promo-code" placeholder="e.g. sc_8841">
+    </label>
+    <div id="offers"></div>
+    <button id="check-promo">Run the promo check through the Gate</button>
+    <div id="check-result" role="status"></div>
+
+    <div id="approval" role="alert">
+      <div class="reason" id="approval-reason"></div>
+      <p>The Gate is holding this purchase. Nothing is staged until you decide.</p>
+      <button id="approve">Approve</button>
+      <button id="decline" class="danger">Decline</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Record">
+    <h2>THE RECORD — APPEND-ONLY</h2>
+    <p class="note">Every perception, proposal, verdict, and act, in order. Entries cannot be edited or deleted.</p>
+    <button id="replay">Beat 3 — Replay the record</button>
+    <div id="record-lines"></div>
+  </section>
+</main>
+
+<footer>
+  This storefront is ours: shelf prices are our shop's own. The deals data behind the
+  promo check comes through the SimplyCodes MCP port — today that is the canned adapter
+  (the flag above says so); when Explorer approval lands, the live adapter swaps in
+  behind the same port and nothing on this page changes. Offers are reveal-only and
+  shown in the server's order, never re-ranked.
+</footer>
+
+<script type="module" src="./dist/src/ui/storefront.js"></script>
+</body>
+</html>

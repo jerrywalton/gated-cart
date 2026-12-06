@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Catalog — the Gated Cart storefront v2</title>
+<link rel="stylesheet" href="./src/ui/robots.css">
+</head>
+<body>
+<header>
+  <h1>THE ROBOT CATALOG</h1>
+  <p>The Robot Database, hooked to a shopping cart: the twelve robots the database
+     has photos of — humanoids, two quadrupeds, an arm platform, and an expressive
+     upper body, carded as what they are — makers as merchants, prices only where
+     the record holds a sourced one. Browse the catalog, fill the cart, enter a promo code —
+     the check runs live through the Gated Cart: the agent proposes, the Gate
+     decides against the constitution before anything is staged, and the Record
+     keeps the whole run.
+     <a href="./storefront.html">v1 storefront →</a> · <a href="./index.html">Harness view →</a></p>
+  <span class="canned-flag" id="adapter-flag">DEAL DATA: ROBOT CATALOG — CANNED DEMO OFFERS (OFFLINE) — NO LIVE MCP CONNECTION</span>
+</header>
+
+<section id="engine" aria-label="Harness engine">
+  <div id="states">
+    <div class="state" data-state="perceive"><span class="glyph">◉</span><span class="name">PERCEIVE</span><span class="sub">ask SimplyCodes</span></div>
+    <div class="state" data-state="propose"><span class="glyph">⬢</span><span class="name">PROPOSE</span><span class="sub">the agent suggests</span></div>
+    <div class="state" data-state="gate"><span class="glyph">⛨</span><span class="name">GATE</span><span class="sub">constitution rules</span></div>
+    <div class="state" data-state="act"><span class="glyph">▶</span><span class="name">ACT</span><span class="sub">stage beside cart</span></div>
+    <div class="state" data-state="record"><span class="glyph">▤</span><span class="name">RECORD</span><span class="sub">append-only</span></div>
+    <div class="state" data-state="repeat"><span class="glyph">↻</span><span class="name">REPEAT</span><span class="sub">next request</span></div>
+  </div>
+  <div id="narration">Ready. Pick a robot with a price, add it to the cart, then run a promo check — or take the beats in order.</div>
+  <div id="pace-controls">
+    <button id="pace-toggle" class="secondary">Pace: Auto</button>
+    <button id="step-next" disabled>Next state ▸</button>
+  </div>
+  <div id="beat-controls">
+    <button id="beat1">Beat 1 — G1 + verified code</button>
+    <button id="beat2">Beat 2 — the surveillance bundle</button>
+    <button id="replay">Beat 3 — Replay the record</button>
+  </div>
+</section>
+
+<main class="robots-main">
+  <section class="panel" aria-label="Constitution">
+    <h2>THE CONSTITUTION (DECLARE)</h2>
+    <p class="note">Set by you before the agent runs. Editable only by you —
+       the agent reads it and never writes it. Anything not granted is not granted.
+       Defaults for this catalog: $200,000 cap, $25,000 approval threshold,
+       surveillance disallowed.</p>
+    <label>Budget cap (total cart, $)
+      <input type="number" id="cap" min="0" step="1">
+    </label>
+    <label>Approval threshold (single checkout, $)
+      <input type="number" id="threshold" min="0" step="1">
+    </label>
+    <h3>Allowed merchants (the makers)</h3>
+    <div id="merchants"></div>
+    <label>Disallowed item classes (comma-separated)
+      <input type="text" id="disallowed">
+    </label>
+  </section>
+
+  <section class="panel" aria-label="Catalog">
+    <h2>THE CATALOG — ROBOT DATABASE</h2>
+    <p class="note">Every price carries its basis and source on the card face. Specs live
+       in the expanders, each with its evidence status (claimed / demonstrated / shipped)
+       and source, exactly as the Universal Humanoid Record holds them. A robot with no
+       published price is price-on-request and inquiry-only — it never enters cart math.</p>
+    <div id="catalog"></div>
+
+    <h3>Your cart</h3>
+    <div id="cart"></div>
+    <button id="clear-cart" class="secondary">Clear cart</button>
+
+    <h3>Promo code</h3>
+    <p class="note">On the free Explorer tier there are no literal codes to type; the demo
+       uses the offer's code ref (shown on each offer below). The check verifies the code
+       with SimplyCodes first, then the Gate rules on it.</p>
+    <label>Code
+      <input type="text" id="promo-code" placeholder="e.g. rb_1001">
+    </label>
+    <div id="offers"></div>
+    <button id="check-promo">Run the promo check through the Gate</button>
+    <div id="check-result" role="status"></div>
+
+    <div id="approval" role="alert">
+      <div class="reason" id="approval-reason"></div>
+      <p>The Gate is holding this purchase. Nothing is staged until you decide.</p>
+      <button id="approve">Approve</button>
+      <button id="decline" class="danger">Decline</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Record">
+    <h2>THE RECORD — APPEND-ONLY</h2>
+    <p class="note">Every perception, proposal, verdict, and act, in order. Entries cannot be edited or deleted. Clearing the cart never clears this.</p>
+    <div id="record-lines"></div>
+  </section>
+</main>
+
+<footer>
+  Catalog data: the Universal Humanoid Record (UHR/0.1) worked examples and the
+  Nov 2, 2026 Humanoid Robot Landscape Catalog of record — nothing on a card comes
+  from anywhere else. The shelf is the Robot Database's photo set: the twelve robots
+  it has photos of, the database's own locally owned copies. The photo decides the
+  card — the Figure photo is a Figure 02, so the card is the 02 (retired after its
+  BMW pilot), not the UHR's Figure 03. Prices are observations with a basis and a
+  checked date, never bare numbers; models with no published price show Price on
+  request. ANYbotics is in neither record, and its card says so. The deal data behind
+  the promo check is the demo's fabricated canned set, served through the same
+  SimplyCodes MCP port as v1 — the Gate, the Record, and the harness are v1's,
+  untouched. Offers are reveal-only and shown in the server's order, never re-ranked.
+</footer>
+
+<script type="module" src="./dist/src/ui/robots.js"></script>
+</body>
+</html>
